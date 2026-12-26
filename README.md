@@ -1,7 +1,29 @@
 ## PlantStatus
+
+> **This is a modified fork, not an original project.** All credit for PlantStatus goes to its author,
+> [gemi254](https://github.com/gemi254/PlantStatus-LilyGO-TTGO-Higrow). The original license is kept unchanged, see [LICENSE](LICENSE).
+> This fork only adds the changes listed in [Changes in this fork](#changes-in-this-fork).
+
 **PlantStatus** is a plant monitoring and logging application using <a target="_blank" title="Garden Flowers Temperature Moisture Sensor WiFi Bluetooth Wireless Control Meter" href="https://pt.aliexpress.com/item/32815782900.html">**LILYGO TTGO-T-HIGrow**</a> sensor.
 Application supports both **DHT** sensors (DHT11,DHT12,DHT22) or the new **BME280** sensor, the **BH1750** light sensor,
 and the internal **soil moisture** and **soil salt** sensor.
+
+## Changes in this fork
+Release **v1.2.7-so.1**, based on upstream v1.2.7. Tested on two LILYGO T-HIGrow boards (DHT11 version) running on battery, with MQTT and Node-RED.
+
++ **Soil salt overflow fixed.** The averaged ADC value (0-4095) was stored in 8 bits and wrapped at 256, so readings jumped between 0 and 255. It is now 16 bit.
++ **Auto watering disabled** by default, together with the RGB led test that added 3 seconds to every wake up. Uncomment `USE_AUTO_WATER` in `src/main.cpp` to enable it.
++ **Unique MQTT client id** for each device (`{host_name}_{mac}`). Previously the broker address was used as id, so several sensors disconnected each other.
++ **Retained** sensor and state messages, so the last values are available while the device sleeps.
++ **Measurement time** added to the mqtt `state` message.
++ `VERBOSE_MODE` enabled in the **release** build, to publish `batVolt` and the other diagnostics.
+
+### Notes for battery operation
++ Use the `esp32dev_rel` environment. Debug builds start the web server and stay awake for 30 seconds on every wake up.
++ `sleep_time` must be greater than 0. With `sleep_time=0` the device practically never sleeps.
++ An open device web page keeps the device awake.
++ Calibrate `bat_adc_high` with a fully charged battery and usb disconnected. If the value is too low the device assumes it is on external power and will not sleep on wifi or mqtt errors.
++ **Soil salt** is a raw ADC value and not a calibrated conductivity. It depends strongly on soil moisture and drops to 0 in dry soil.
 
 ## Main features
 + Display 24 hour **graphs** of the measurements stored in SPIFFS.
@@ -109,7 +131,7 @@ Fom example from a mqtt broker server publish the command with the parameter you
 
 `"offs_pressure=-2.42"` or `"offs_pressure-=.02"`
 
-``mosquitto_pub -r -h {mqtt_host} -u {mqtt_user} -P {mqtt_pass} -t "homeassistant/sensor/{host_name}/cmd" -m "offs_pressure=-2.42"``
+``mosquitto_pub -r -h {mqtt_host} -u {mqtt_user} -P {mqtt_pass} -t "homeassistant/sensor/{plant_name}/cmd" -m "offs_pressure=-2.42"``
 
  *(replace variables surrounded with {}, as needed)*
 

@@ -19,7 +19,9 @@ void mqttConnect(){
   int port =  conf("mqtt_port").toInt();
   //Connect to mqtt broker
   mqttClient.setServer(broker.c_str(), port);
-  bool con = mqttClient.connect(broker.c_str(), conf("mqtt_user").c_str(), conf("mqtt_pass").c_str());
+  // Unique client id per device, broker drops sessions sharing the same id
+  String clientId = conf("host_name") + "_" + getChipID();
+  bool con = mqttClient.connect(clientId.c_str(), conf("mqtt_user").c_str(), conf("mqtt_pass").c_str());
   if (!con) {
     LOG_E("Connect to MQTT broker: %s:%i FAILED code: %u \n",broker, port, mqttClient.state());
     goToDeepSleep("mqttFail");
@@ -315,6 +317,7 @@ String getJsonBuff(const byte type ){
   }
 
   if(type == 0 || type == 2){
+    if(type == 2) plant["time"] = data.time;
     plant["batPerc"] = data.batPerc;
     #ifdef VERBOSE_MODE
       plant["freeSpace"] = (STORAGE.totalBytes() - STORAGE.usedBytes()) / 1024;
@@ -346,7 +349,7 @@ void publishSensors() {
   String topicS = getMqttPath(F("/sensors"));
   String jsonBuff = getJsonBuff(1);
 
-  bool retained =  false;
+  bool retained =  true;  // Broker keeps last values while device sleeps
   mqttPublish(topicS.c_str(), jsonBuff.c_str(), retained );
 
   //Publish state

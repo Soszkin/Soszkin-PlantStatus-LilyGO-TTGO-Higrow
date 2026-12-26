@@ -22,7 +22,7 @@
   #define LOGGER_LOG_LEVEL 3       // Errors & Warnings & Info & Debug & Verbose
 #endif
 
-#define USE_AUTO_WATER             // Enable auto watering callback
+//#define USE_AUTO_WATER           // Enable auto watering callback
 
 #ifdef USE_AUTO_WATER
 #define WATERING_MIN_SOIL       (26)
@@ -96,7 +96,7 @@ struct SensorData
   float humid;
   // float soilTemp;
   uint8_t soil;
-  uint8_t salt;
+  uint16_t salt;
   // String saltadvice;
   float batPerc;
   float batVolt;

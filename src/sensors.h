@@ -232,7 +232,7 @@ void readSensors(){
   data.soilTemp = soilTemp;
   */
   uint32_t salt = readSalt();
-  data.salt = (uint8_t)salt;
+  data.salt = (uint16_t)salt;
   //data.saltadvice = getSaltAdvice(salt);
 
   //Battery status, and charging status and days.

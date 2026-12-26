@@ -1,3 +1,9 @@
+v1.2.7-so.1     // Fork release, based on upstream APP_VER "1.2.7"
+                // Fix soil salt overflow, use 16 bit value
+                // Disable auto watering and rgb led test by default
+                // Unique mqtt client id per device
+                // Retain sensors and state messages, add time to state message
+                // Enable VERBOSE_MODE in release build
 APP_VER "1.2.6" // Update configAssist 2.8.6
                 // Moved to LittleFs.
 APP_VER "1.2.5" // Rotate log files to free space and fix some SPIFFS errors.
