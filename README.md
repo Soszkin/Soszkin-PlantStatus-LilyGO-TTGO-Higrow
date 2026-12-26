@@ -63,7 +63,6 @@ and upload it to you device using **esptool.py**.
 `esptool.py --chip esp32 --port COM5 write_flash 0x10000 firmware1.2.7-so.1.bin`
 
 The images contain no wifi or mqtt settings. Configure the device using its access point after flashing, see [Usage](#usage).
-Files `firmware1.2.4.bin` - `firmware1.2.6.bin` are the original builds by gemi254, without the changes of this fork.
 
 ## Usage
 On first run **PlantStatus** will create an **access point** named **T-HIGROW_{mac}** (**{mac}** will be replaced by device id) and waits 30 seconds for a client connection. If connection is not established for 30 seconds, device will enter to sleep again. Press user button again to wake up device and activate AP.
