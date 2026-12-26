@@ -51,9 +51,19 @@ Release **v1.2.7-so.1**, based on upstream v1.2.7. Tested on two LILYGO T-HIGrow
 
 ## Install
 Compile the project using **platformio** or you can download the already pre-compiled firmware from **/firmware** folder
-and upload it to you device using **esptool.py** with command..
+and upload it to you device using **esptool.py**.
 
-esptool.py --port COM5 write_flash -fs 1MB -fm dout 0x0 PlantStatus.bin
+| File | Use | Flash address |
+|---|---|---|
+| `firmware1.2.7-so.1-factory.bin` | New device. Includes bootloader and partition table | `0x0` |
+| `firmware1.2.7-so.1.bin` | Update of a device already running PlantStatus v1.2.7, keeps the configuration | `0x10000` |
+
+`esptool.py --chip esp32 --port COM5 write_flash 0x0 firmware1.2.7-so.1-factory.bin`
+
+`esptool.py --chip esp32 --port COM5 write_flash 0x10000 firmware1.2.7-so.1.bin`
+
+The images contain no wifi or mqtt settings. Configure the device using its access point after flashing, see [Usage](#usage).
+Files `firmware1.2.4.bin` - `firmware1.2.6.bin` are the original builds by gemi254, without the changes of this fork.
 
 ## Usage
 On first run **PlantStatus** will create an **access point** named **T-HIGROW_{mac}** (**{mac}** will be replaced by device id) and waits 30 seconds for a client connection. If connection is not established for 30 seconds, device will enter to sleep again. Press user button again to wake up device and activate AP.
